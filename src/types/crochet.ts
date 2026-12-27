@@ -62,8 +62,22 @@ export interface CompiledRow {
   notes?: string;
 }
 
+export type FolderColor = 'amber' | 'orange' | 'emerald' | 'sky' | 'rose' | 'stone';
+
+export interface Folder {
+  id: string;
+  ownerId?: string;
+  name: string;
+  parentId: string | null;
+  color: FolderColor;
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface Pattern {
   id: string;
+  ownerId?: string;
+  folderId?: string | null;
   title: string;
   author?: string;
   hookSize: string;

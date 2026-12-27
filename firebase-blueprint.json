@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and workspace preferences stored per authenticated Google user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google profile.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Private email address from Google account.",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Profile avatar URL.",
+          "maxLength": 500
+        },
+        "activePatternId": {
+          "type": "string",
+          "description": "Currently open pattern document ID or empty string.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "terminology": {
+          "type": "string",
+          "enum": ["US", "UK"],
+          "description": "Preferred crochet terminology."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "activePatternId",
+        "terminology",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Folder": {
+      "title": "Folder",
+      "description": "Hierarchical folder organizing a user's crochet pattern files and nested subfolders.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Folder document identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the folder owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Folder display name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "parentId": {
+          "type": "string",
+          "description": "Parent folder ID, or null when located at root.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "color": {
+          "type": "string",
+          "enum": ["amber", "orange", "emerald", "sky", "rose", "stone"],
+          "description": "Visual accent color for the folder icon."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the folder was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the folder was last modified."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "parentId",
+        "color",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PatternFile": {
+      "title": "PatternFile",
+      "description": "Cloud-stored crochet pattern file belonging to a single user and optionally nested inside a folder.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Pattern document identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the pattern owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "folderId": {
+          "type": "string",
+          "description": "Containing folder ID, or null when located at root.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Pattern title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "author": {
+          "type": "string",
+          "description": "Optional pattern author attribution.",
+          "maxLength": 120
+        },
+        "hookSize": {
+          "type": "string",
+          "description": "Recommended crochet hook size.",
+          "maxLength": 60
+        },
+        "yarnWeight": {
+          "type": "string",
+          "description": "Recommended yarn weight.",
+          "maxLength": 60
+        },
+        "isRoundMode": {
+          "type": "boolean",
+          "description": "Whether the pattern is worked in rounds (true) or flat rows (false)."
+        },
+        "terminology": {
+          "type": "string",
+          "enum": ["US", "UK"],
+          "description": "Pattern terminology setting."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional pattern notes and gauge info.",
+          "maxLength": 2000
+        },
+        "rows": {
+          "type": "array",
+          "description": "Bounded list (max 300) of compiled row objects with raw stitches and steps."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the pattern was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the pattern was last modified."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "folderId",
+        "title",
+        "author",
+        "hookSize",
+        "yarnWeight",
+        "isRoundMode",
+        "terminology",
+        "notes",
+        "rows",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private Google user profile and workspace state; strictly owner-only read/write."
+    },
+    "/users/{userId}/folders/{folderId}": {
+      "schema": {
+        "$ref": "#/entities/Folder"
+      },
+      "description": "User-private hierarchical folders; strictly owner-only read/write with parent existence integrity."
+    },
+    "/users/{userId}/patterns/{patternId}": {
+      "schema": {
+        "$ref": "#/entities/PatternFile"
+      },
+      "description": "User-private crochet pattern files; strictly owner-only read/write with folder existence integrity."
+    }
+  }
+}

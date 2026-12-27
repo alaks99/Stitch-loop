@@ -3,13 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Pattern, KeypadBinding, Terminology } from '../types/crochet';
+import { Pattern, Folder, KeypadBinding, Terminology } from '../types/crochet';
 import { STARTER_PATTERNS } from '../data/starterPatterns';
 import { STITCH_DEFINITIONS } from './stitches';
 import { compileRow } from './compiler';
 
 const STORAGE_KEYS = {
   PATTERNS: 'stitchloop_patterns_v1',
+  FOLDERS: 'stitchloop_folders_v1',
   ACTIVE_PATTERN_ID: 'stitchloop_active_pattern_id_v1',
   KEYPAD_BINDINGS: 'stitchloop_keypad_bindings_v1',
   PREFERENCES: 'stitchloop_prefs_v1'
@@ -69,6 +70,29 @@ export function loadPatterns(): Pattern[] {
 export function savePatterns(patterns: Pattern[]): void {
   try {
     localStorage.setItem(STORAGE_KEYS.PATTERNS, JSON.stringify(patterns));
+  } catch {
+    // Storage quota or restriction
+  }
+}
+
+export function loadFolders(): Folder[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.FOLDERS);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (f): f is Folder =>
+        Boolean(f && typeof f.id === 'string' && typeof f.name === 'string')
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function saveFolders(folders: Folder[]): void {
+  try {
+    localStorage.setItem(STORAGE_KEYS.FOLDERS, JSON.stringify(folders));
   } catch {
     // Storage quota or restriction
   }

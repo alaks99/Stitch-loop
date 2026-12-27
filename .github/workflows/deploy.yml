@@ -34,7 +34,13 @@ jobs:
             npm install
           fi
 
-      - name: Build static site
+      - name: Type check
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build static PWA
         run: npm run build
 
       - name: Prepare static fallback
