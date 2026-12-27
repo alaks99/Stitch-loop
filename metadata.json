@@ -1,0 +1,6 @@
+{
+  "name": "StitchLoop - Crochet Macro Recorder & Playback Engine",
+  "description": "Real-time crochet stitch macro recorder, run-length notation compiler, and hands-free step-by-step playback engine with voice guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
